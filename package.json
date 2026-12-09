@@ -6,7 +6,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "build": "node build.mjs"
+    "build": "echo The site is prebuilt in public/, nothing to build.",
+    "build:ui": "node build.mjs"
   },
   "engines": {
     "node": ">=18"
