@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* Plant-floor control screen: safety-orange accents, pink reserved for Bollywood intervals.
+   Two looks: light blue (default) and navy (data-theme="dark"), switched from the host remote. */
+@theme {
+  --color-bg: rgb(207 228 250);
+  --color-panel: rgb(240 247 255);
+  --color-line: rgb(150 184 222);
+  --color-fg: rgb(12 30 56);
+  --color-muted: rgb(64 88 122);
+  --color-orange: rgb(255 112 10);
+  --color-orange-ink: rgb(184 72 0);
+  --color-orange-dim: rgb(255 210 176);
+  --color-pink: rgb(226 46 112);
+  --color-pink-dim: rgb(248 200 220);
+  --color-blue: rgb(30 96 200);
+  --color-go: rgb(20 150 88);
+  --color-stop: rgb(206 38 38);
+  --color-card: rgb(255 255 255);
+  --color-ink: rgb(12 30 56);
+  --color-card-fg: rgb(26 33 48);
+  --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+/* Navy look. Utilities read these variables, so swapping them restyles everything. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: rgb(11 18 32);
+  --color-panel: rgb(18 28 46);
+  --color-line: rgb(36 52 76);
+  --color-fg: rgb(231 237 245);
+  --color-muted: rgb(138 152 174);
+  --color-orange: rgb(255 122 26);
+  --color-orange-ink: rgb(255 122 26);
+  --color-orange-dim: rgb(110 56 20);
+  --color-pink: rgb(255 79 139);
+  --color-pink-dim: rgb(112 34 64);
+  --color-blue: rgb(77 141 240);
+  --color-go: rgb(56 201 128);
+  --color-stop: rgb(240 84 84);
+  --color-card: rgb(242 243 245);
+  --color-ink: rgb(11 18 32);
+  --grid-tint: 6%;
+  --glow: color-mix(in srgb, var(--color-orange) 7%, transparent);
+  --idle-hi: rgb(64 80 106);
+  --idle-lo: var(--color-panel);
+}
+
+@layer base {
+  :root { color-scheme: light; --grid-tint: 11%; --glow: color-mix(in srgb, white 45%, transparent); --idle-hi: rgb(255 255 255); --idle-lo: rgb(196 216 240); }
+  *, ::before, ::after { border-color: var(--color-line); }
+  html, body { height: 100%; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+  #root { min-height: 100%; }
+  button, label[for], select { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; }
+  input, select { font: inherit; }
+}
+
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.blueprint {
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 48%, var(--glow), transparent 70%),
+    linear-gradient(color-mix(in srgb, var(--color-blue) var(--grid-tint), transparent) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, color-mix(in srgb, var(--color-blue) var(--grid-tint), transparent) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--color-bg);
+}
+.hazard { background: repeating-linear-gradient(-45deg, var(--color-orange) 0 12px, var(--color-bg) 12px 24px); }
+.hazard-thin { background: repeating-linear-gradient(-45deg, var(--color-orange) 0 6px, transparent 6px 12px); }
+.film { position: relative; background: var(--color-pink); }
+.film::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; transform: translateY(-50%);
+  background: repeating-linear-gradient(90deg, transparent 0 8px, var(--color-bg) 8px 18px);
+}
+.belt { height: 6px; background: repeating-linear-gradient(90deg, var(--color-line) 0 2px, transparent 2px 12px); animation: belt 1.2s linear infinite; }
+@keyframes belt { to { background-position-x: 12px; } }
+
+.frame { width: min(48vh, 84vw); aspect-ratio: 1 / 1; max-width: 100%; }
+.frame-setup { width: min(54vh, 84vw); }
+.anim { transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease; }
+.emoji-size { font-size: clamp(4rem, min(14vw, 18vh), 10rem); }
+.q-size { font-size: clamp(1.5rem, 2.5vw + 1vh, 3.1rem); }
+.q-size-sm { font-size: clamp(1.1rem, 1.6vw + .6vh, 1.75rem); }
+
+@keyframes rise { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+.rise { animation: rise .4s ease-out both; }
+@keyframes pop { from { transform: scale(.4) translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+.pop { display: inline-block; animation: pop .55s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes blink { 50% { opacity: .25; } }
+.blink { animation: blink 1.4s steps(2, start) infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 14s linear infinite; }
+@keyframes andon { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-orange) 55%, transparent); } 50% { box-shadow: 0 0 0 10px transparent; } }
+.andon { animation: andon 1.2s ease-out infinite; }
+
+/* Phone buzzer */
+.buzzer-ring {
+  padding: 14px; border-radius: 9999px; --ring-a: var(--color-line); --ring-b: var(--color-bg);
+  background: repeating-conic-gradient(var(--ring-a) 0 10deg, var(--ring-b) 10deg 20deg);
+}
+.buzzer-ring:has(.buzzer-live) { --ring-a: var(--color-orange); }
+.buzzer-ring:has(.buzzer-done) { --ring-a: var(--color-go); }
+.buzzer-ring:has(.buzzer-queued) { --ring-a: var(--color-blue); }
+.buzzer {
+  display: grid; place-items: center;
+  width: min(70vw, 42vh, 320px); aspect-ratio: 1 / 1; border-radius: 9999px; position: relative;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform .08s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.buzzer-live { --ring-a: var(--color-orange); --ring-b: var(--color-bg); background: radial-gradient(circle at 35% 30%, rgb(255 168 102), var(--color-orange) 55%, rgb(196 84 6)); box-shadow: inset 0 -10px 0 rgb(0 0 0 / .18), 0 18px 50px -12px color-mix(in srgb, var(--color-orange) 70%, transparent); }
+.buzzer-live:active { transform: scale(.96) translateY(4px); box-shadow: inset 0 -4px 0 rgb(0 0 0 / .22); }
+.buzzer-idle { --ring-a: var(--color-line); --ring-b: var(--color-bg); background: radial-gradient(circle at 35% 30%, var(--idle-hi), var(--idle-lo) 75%); box-shadow: inset 0 -10px 0 rgb(12 30 56 / .12); }
+.buzzer-done { --ring-a: var(--color-go); --ring-b: var(--color-bg); background: radial-gradient(circle at 35% 30%, rgb(120 230 170), var(--color-go) 55%, rgb(24 140 84)); box-shadow: inset 0 -10px 0 rgb(0 0 0 / .2); }
+.buzzer-queued { background: radial-gradient(circle at 35% 30%, rgb(140 186 255), var(--color-blue) 55%, rgb(38 92 176)); box-shadow: inset 0 -10px 0 rgb(0 0 0 / .2); }
+@keyframes breathe { 50% { transform: scale(1.03); } }
+.buzzer-live:not(:active) { animation: breathe 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
